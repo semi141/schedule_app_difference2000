@@ -1,0 +1,59 @@
+<h1>予定一覧</h1>
+
+<p>本日の日付：<%= Time.zone.today.strftime('%Y/%m/%d') %></p>
+<p>予定の合計数：<%= @schedules.count %></p>
+
+<table class="table table-striped table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>タイトル</th>
+      <th>開始日</th>
+      <th>終了日</th>
+      <th>終日</th>
+      <th>更新日時</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @schedules.each do |schedule| %>
+      <tr>
+        <td><%= schedule.id %></td>
+        <td><%= schedule.title %></td>
+        <td><%= schedule.start_date.strftime('%Y/%m/%d') %></td>
+        <td><%= schedule.end_date.strftime('%Y/%m/%d') %></td>
+        <td><%= schedule.all_day ? '◯' : '' %></td>
+        <td><%= schedule.updated_at.strftime('%Y/%m/%d %H:%M') %></td>
+        <td>
+          <%= link_to '詳細', schedule_path(schedule), class: "btn btn-sm btn-info" %>
+          <%= link_to '編集', edit_schedule_path(schedule), class: "btn btn-sm btn-warning" %>
+          <!-- 削除ボタン -->
+          <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal-<%= schedule.id %>">
+            削除
+          </button>
+
+          <!-- モーダル -->
+          <div class="modal fade" id="deleteModal-<%= schedule.id %>" tabindex="-1" aria-labelledby="deleteModalLabel-<%= schedule.id %>" aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="deleteModalLabel-<%= schedule.id %>">確認</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
+                </div>
+                <div class="modal-body">
+                  本当に削除しますか？
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">キャンセル</button>
+                  <%= button_to '削除', schedule_path(schedule), method: :delete, class: "btn btn-danger" %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<p><%= link_to '新しい予定を作成', new_schedule_path %></p>
