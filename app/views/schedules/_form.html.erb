@@ -1,0 +1,54 @@
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <%= form_with(model: @schedule, local: true) do |form| %>
+      <% errors = form.object.errors %>
+
+      
+      <!-- タイトル -->
+      <div class="mb-3">
+        <%= form.label :title, "タイトル", class: "form-label" %>
+        <%= form.text_field :title, class: "form-control" %>
+        <% if @schedule.errors[:title].any? %>
+          <div class="text-danger mt-1"><%= @schedule.errors[:title].join(", ") %></div>
+        <% end %>
+      </div>
+
+      <!-- 開始日・終了日 -->
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <%= form.label :start_date, "開始日", class: "form-label" %>
+          <%= form.date_field :start_date, class: "form-control" %>
+          <% if @schedule.errors[:start_date].any? %>
+            <div class="text-danger mt-1"><%= @schedule.errors[:start_date].join(", ") %></div>
+          <% end %>
+        </div>
+        <div class="col-md-6 mb-3">
+          <%= form.label :end_date, "終了日", class: "form-label" %>
+          <%= form.date_field :end_date, class: "form-control" %>
+          <% if @schedule.errors[:end_date].any? %>
+            <div class="text-danger mt-1"><%= @schedule.errors[:end_date].join(", ") %></div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- 終日 -->
+      <div class="form-check mb-3">
+        <%= form.check_box :all_day, class: "form-check-input" %>
+        <%= form.label :all_day, "終日", class: "form-check-label" %>
+      </div>
+
+      <!-- メモ -->
+      <div class="mb-3">
+        <%= form.label :memo, "メモ", class: "form-label" %>
+        <%= form.text_area :memo, class: "form-control", rows: 3 %>
+        <% if @schedule.errors[:memo].any? %>
+          <div class="text-danger mt-1"><%= @schedule.errors[:memo].join(", ") %></div>
+        <% end %>
+      </div>
+
+      <%= form.submit @schedule.new_record? ? "作成" : "更新", class: "btn btn-primary" %>
+      <%= link_to '戻る', schedules_path, class: "btn btn-secondary ms-2" %>
+      
+    <% end %>
+  </div>
+</div>
